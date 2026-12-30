@@ -18,6 +18,34 @@ const progressPercent = document.getElementById('progressPercent');
 const progressFill = document.getElementById('progressFill');
 const convertBtn = document.getElementById('convertBtn');
 const themeToggle = document.getElementById('themeToggle');
+const privacyBtn = document.getElementById('privacyBtn');
+const privacyModal = document.getElementById('privacyModal');
+const closePrivacyBtn = document.getElementById('closePrivacyBtn');
+const downloadDesktopLink = document.getElementById('downloadDesktopLink');
+const supportLink = document.getElementById('supportLink');
+
+// Apply monetization / links config
+const cfg = window.LINKDROP_CONFIG || {};
+if (cfg.desktopDownloadUrl && downloadDesktopLink) {
+  downloadDesktopLink.href = cfg.desktopDownloadUrl;
+}
+if (cfg.supportUrl && supportLink) {
+  supportLink.href = cfg.supportUrl;
+  if (cfg.supportLabel) supportLink.textContent = cfg.supportLabel;
+}
+if (cfg.adsenseClientId) {
+  const s = document.createElement('script');
+  s.async = true;
+  s.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(cfg.adsenseClientId)}`;
+  s.crossOrigin = 'anonymous';
+  document.head.appendChild(s);
+}
+
+privacyBtn?.addEventListener('click', () => privacyModal.classList.remove('hidden'));
+closePrivacyBtn?.addEventListener('click', () => privacyModal.classList.add('hidden'));
+privacyModal?.addEventListener('click', (e) => {
+  if (e.target === privacyModal) privacyModal.classList.add('hidden');
+});
 
 let ffmpeg = null;
 let selectedFile = null;
