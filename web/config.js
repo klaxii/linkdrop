@@ -2,8 +2,8 @@
 window.LINKDROP_CONFIG = {
   desktopDownloadUrl: 'https://github.com/klaxii/linkdrop/releases/latest',
   // Replace with your Ko-fi, Gumroad, or BuyMeACoffee URL once created:
-  supportUrl: 'https://github.com/klaxii/linkdrop',
-  supportLabel: 'Support / Donate',
+  supportUrl: 'https://ko-fi.com/klaxxii',
+  supportLabel: 'Support on Ko-fi',
   // Optional: Google AdSense Publisher ID (e.g. 'ca-pub-XXXXXXXXXXXXXXXX')
   adsenseClientId: '',
 };
