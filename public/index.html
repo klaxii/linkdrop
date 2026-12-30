@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkDrop — Minimalist Media Converter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">LinkDrop</span>
+    </div>
+
+    <div class="topbar-right">
+      <div class="mode-switch" role="tablist" aria-label="Converter mode">
+        <button type="button" class="mode-btn active" data-mode="single">Single</button>
+        <button type="button" class="mode-btn" data-mode="batch">Batch</button>
+      </div>
+      <button id="shortcutsBtn" class="icon-btn" type="button" aria-label="Keyboard shortcuts" title="Keyboard shortcuts (?)">
+        ?
+      </button>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme (D)">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill-badge">YouTube · TikTok · X · Instagram · +1,000 sites</div>
+      <h1>Any link, cleanly converted.</h1>
+      <p class="subtitle">Extract H.264 MP4 video, animated GIFs, MP3/M4A/WAV audio, subtitles, or trimmed clips.</p>
+    </section>
+
+    <!-- SINGLE MODE -->
+    <section id="singleMode" class="converter-box">
+      <form id="urlForm" class="input-group" novalidate>
+        <div class="platform-indicator" id="platformBadge" data-platform="other" title="Detected platform">
+          <span id="platformIcon" class="platform-icon"></span>
+          <span id="platformLabel">Link</span>
+        </div>
+
+        <input
+          id="urlInput"
+          type="url"
+          placeholder="Paste a YouTube, TikTok, X, or Instagram link..."
+          autocomplete="off"
+          spellcheck="false"
+          required
+        />
+
+        <button type="button" id="clearBtn" class="ghost-btn hidden" title="Clear URL" aria-label="Clear URL">
+          ×
+        </button>
+
+        <button type="button" id="pasteBtn" class="ghost-btn" title="Paste from clipboard">
+          Paste
+        </button>
+
+        <button type="submit" id="fetchBtn" class="primary-btn">
+          <span class="btn-text">Fetch</span>
+          <span class="spinner hidden" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+      <div id="previewCard" class="preview-card hidden">
+        <div class="media-header">
+          <div class="thumb-wrap">
+            <img id="mediaThumb" src="" alt="Media thumbnail" />
+            <span id="mediaDuration" class="duration-tag">0:00</span>
+          </div>
+          <div class="media-meta">
+            <div class="meta-top">
+              <span id="cardPlatformIcon" class="platform-icon"></span>
+              <span id="mediaExtractor" class="meta-platform">YouTube</span>
+              <span id="mediaSpecs" class="meta-specs hidden"></span>
+            </div>
+            <h2 id="mediaTitle">Media Title</h2>
+            <p id="mediaUploader" class="meta-uploader">Creator</p>
+            <div class="meta-actions">
+              <button type="button" id="saveThumbBtn" class="mini-action">Thumbnail</button>
+              <button type="button" id="saveSubsBtn" class="mini-action hidden">Subtitles (.srt)</button>
+              <button type="button" id="cleanUrlBtn" class="mini-action" title="Copy URL without tracking parameters">Clean Link</button>
+              <button type="button" id="copyTitleBtn" class="mini-action">Copy Title</button>
+              <button type="button" id="qrBtn" class="mini-action">QR</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filename-row">
+          <label class="control-label" for="filenameInput">Save as</label>
+          <div class="filename-input-wrap">
+            <input id="filenameInput" type="text" placeholder="Filename..." autocomplete="off" />
+            <span id="filenameExt" class="filename-ext">.mp4</span>
+          </div>
+        </div>
+
+        <div class="controls-row">
+          <div class="control-group">
+            <label class="control-label">Format</label>
+            <div class="segmented" role="group" aria-label="Output format">
+              <button type="button" class="seg-btn active" data-format="mp4">MP4</button>
+              <button type="button" class="seg-btn" data-format="gif">GIF</button>
+              <button type="button" class="seg-btn" data-format="mp3">MP3</button>
+              <button type="button" class="seg-btn" data-format="m4a">M4A</button>
+              <button type="button" class="seg-btn" data-format="wav">WAV</button>
+            </div>
+          </div>
+
+          <div class="control-group" id="qualityGroup">
+            <label class="control-label">Quality</label>
+            <div class="quality-pills" role="group" aria-label="Video quality">
+              <button type="button" class="pill-opt active" data-quality="best">Best</button>
+              <button type="button" class="pill-opt" data-quality="1080">1080p</button>
+              <button type="button" class="pill-opt" data-quality="720">720p</button>
+              <button type="button" class="pill-opt" data-quality="480">480p</button>
+              <button type="button" id="muteToggle" class="pill-opt" title="Download video without audio">Mute</button>
+            </div>
+          </div>
+
+          <div class="control-group hidden" id="bitrateGroup">
+            <label class="control-label">Bitrate</label>
+            <div class="quality-pills" role="group" aria-label="Audio bitrate">
+              <button type="button" class="pill-opt active" data-bitrate="320">320k</button>
+              <button type="button" class="pill-opt" data-bitrate="192">192k</button>
+              <button type="button" class="pill-opt" data-bitrate="128">128k</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="extras-row">
+          <button type="button" id="trimToggleBtn" class="trim-toggle">
+            <span>Trim &amp; Speed (optional)</span>
+            <span id="trimChevron">▾</span>
+          </button>
+
+          <label class="checkbox-pill" title="Embed title, artist, and cover art into the file">
+            <input type="checkbox" id="embedMetaCheck" checked />
+            <span>Embed metadata</span>
+          </label>
+        </div>
+
+        <div id="trimPanel" class="trim-panel hidden">
+          <div class="time-field">
+            <label for="startTimeInput">Start</label>
+            <input id="startTimeInput" type="text" placeholder="0:00" autocomplete="off" />
+          </div>
+          <span class="time-sep">→</span>
+          <div class="time-field">
+            <label for="endTimeInput">End</label>
+            <input id="endTimeInput" type="text" placeholder="0:30" autocomplete="off" />
+          </div>
+          <div class="speed-field">
+            <label for="speedSelect">Speed</label>
+            <select id="speedSelect">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="progressSection" class="progress-section hidden">
+          <div class="progress-meta">
+            <span id="progressStatus">Preparing...</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button type="button" id="convertBtn" class="convert-btn">
+          Download MP4
+        </button>
+      </div>
+
+      <div id="historySection" class="history-section hidden">
+        <div class="history-header">
+          <span>Recent</span>
+          <button type="button" id="clearHistoryBtn" class="ghost-btn">Clear</button>
+        </div>
+        <ul id="historyList" class="history-list"></ul>
+      </div>
+    </section>
+
+    <!-- BATCH MODE -->
+    <section id="batchMode" class="converter-box hidden">
+      <div class="batch-card">
+        <label class="control-label" for="batchInput">Paste multiple URLs (one per line)</label>
+        <textarea id="batchInput" rows="5" placeholder="https://youtube.com/watch?v=...&#10;https://tiktok.com/@user/video/...&#10;https://x.com/user/status/..."></textarea>
+
+        <div class="batch-controls">
+          <div class="segmented" role="group" aria-label="Batch format">
+            <button type="button" class="batch-fmt-btn active" data-format="mp4">MP4</button>
+            <button type="button" class="batch-fmt-btn" data-format="mp3">MP3</button>
+            <button type="button" class="batch-fmt-btn" data-format="m4a">M4A</button>
+          </div>
+          <button type="button" id="batchStartBtn" class="primary-btn">Download All</button>
+        </div>
+
+        <ul id="batchQueueList" class="batch-list hidden"></ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Tip: Press <kbd>Ctrl+V</kbd> anywhere to paste · Drag &amp; drop URLs</span>
+    </footer>
+  </main>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="qrTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="qrTitle">Open on Mobile</h3>
+        <button type="button" id="closeQrBtn" class="ghost-btn">×</button>
+      </div>
+      <div class="qr-body">
+        <img id="qrImage" src="" alt="QR Code" width="180" height="180" />
+        <p id="qrUrlText" class="qr-url"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shortcuts Modal -->
+  <div id="shortcutsModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="shortcutsTitle">Keyboard Shortcuts</h3>
+        <button type="button" id="closeShortcutsBtn" class="ghost-btn">×</button>
+      </div>
+      <ul class="shortcuts-list">
+        <li><span>Paste &amp; fetch URL</span><kbd>Ctrl+V</kbd></li>
+        <li><span>Toggle Dark / Light theme</span><kbd>D</kbd></li>
+        <li><span>Open shortcuts</span><kbd>?</kbd></li>
+        <li><span>Close modals</span><kbd>Esc</kbd></li>
+      </ul>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
