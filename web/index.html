@@ -5,10 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LinkDrop Studio — Free Browser Video Compressor, GIF &amp; Audio Converter</title>
   <meta name="description" content="Convert videos to MP4, GIF, or MP3 directly in your browser. Compress videos under 25MB for Discord & WhatsApp with zero uploads and 100% privacy." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="LinkDrop Studio — Free Browser Video Compressor &amp; Converter" />
+  <meta property="og:description" content="Compress videos under 25MB for Discord & WhatsApp, turn clips into GIFs, or extract MP3 audio 100% locally in your browser." />
+  <meta property="og:url" content="https://klaxii.github.io/linkdrop/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0c'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ffffff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
 </head>
 <body>
   <div class="ambient-glow" aria-hidden="true"></div>
@@ -131,9 +138,21 @@
     </section>
 
     <footer class="footer">
-      <span>Powered by WebAssembly FFmpeg · Files never leave your device</span>
+      <span>Powered by WebAssembly FFmpeg · Files never leave your device · <button type="button" id="privacyBtn" class="footer-link">Privacy</button></span>
     </footer>
   </main>
+
+  <div id="privacyModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="privacyTitle">Privacy &amp; Terms</h3>
+        <button type="button" id="closePrivacyBtn" class="ghost-btn">×</button>
+      </div>
+      <p class="privacy-text">
+        LinkDrop Studio processes all audio and video files 100% locally inside your browser using WebAssembly. No media files are ever uploaded to external servers. Theme preferences are stored locally in your browser.
+      </p>
+    </div>
+  </div>
 
   <script src="app.js" type="module"></script>
 </body>
