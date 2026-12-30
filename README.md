@@ -2,6 +2,10 @@
 
 A minimalist, universal media link converter for **YouTube, TikTok, X (Twitter), Instagram**, and 1,000+ other platforms. Built with Node.js, Express, `yt-dlp`, and FFmpeg, featuring a clean, distraction-free UI with real-time conversion progress.
 
+- **Online Link Converter:** https://linkdrop-u9e7.onrender.com/
+- **Browser Studio (Zero-Upload Compressor/GIF/MP3):** https://klaxii.github.io/linkdrop/
+- **Windows Installer (.exe):** https://github.com/klaxii/linkdrop/releases/latest
+
 ## Features
 
 - **Multi-Platform Support**: Automatically detects links from YouTube, TikTok, X, Instagram, Twitch, Reddit, SoundCloud, and Facebook with platform SVG icons.
