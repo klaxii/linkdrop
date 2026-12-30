@@ -66,6 +66,10 @@ The `web/` folder is a **100% client-side** version powered by WebAssembly FFmpe
 2. Attach your custom domain for free.
 3. Users can compress videos for Discord (<25MB) / WhatsApp (<16MB), create GIFs, extract MP3/WAV, trim, and change speed directly in their browser, with a built-in banner linking to your Desktop `.exe` app.
 
+## Support
+
+If LinkDrop saved you time, you can support the project on [Ko-fi](https://ko-fi.com/klaxxii).
+
 ## License
 
 MIT
