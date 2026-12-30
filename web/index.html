@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkDrop Studio — Free Browser Video Compressor, GIF &amp; Audio Converter</title>
+  <meta name="description" content="Convert videos to MP4, GIF, or MP3 directly in your browser. Compress videos under 25MB for Discord & WhatsApp with zero uploads and 100% privacy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot"></span>
+      <span class="brand-name">LinkDrop Studio</span>
+    </div>
+    <div class="topbar-right">
+      <a href="#desktop-app" class="ghost-btn">Desktop App (.exe)</a>
+      <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle theme" title="Toggle theme">
+        <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+        <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="pill-badge">100% Private · Runs in Your Browser · Zero Uploads</div>
+      <h1>Convert &amp; compress any media.</h1>
+      <p class="subtitle">Compress videos for Discord (&lt;25MB), turn clips into GIFs, extract MP3 audio, trim or change speed — completely free.</p>
+    </section>
+
+    <section class="converter-box">
+      <label id="dropZone" class="drop-zone" for="fileInput">
+        <input id="fileInput" type="file" accept="video/*,audio/*" hidden />
+        <div class="drop-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="17 8 12 3 7 8"></polyline>
+            <line x1="12" y1="3" x2="12" y2="15"></line>
+          </svg>
+        </div>
+        <div class="drop-text">
+          <strong id="fileNameLabel">Drop a video or audio file here</strong>
+          <span id="fileMetaLabel">MP4, MOV, MKV, WebM, MP3, WAV · Processed locally on your device</span>
+        </div>
+      </label>
+
+      <div id="errorBanner" class="error-banner hidden" role="alert"></div>
+
+      <div id="editorCard" class="preview-card hidden">
+        <div class="controls-row" style="border-top: none; padding-top: 0;">
+          <div class="control-group">
+            <label class="control-label">Output Format</label>
+            <div class="segmented" role="group" aria-label="Output format">
+              <button type="button" class="seg-btn active" data-format="mp4">MP4</button>
+              <button type="button" class="seg-btn" data-format="gif">GIF</button>
+              <button type="button" class="seg-btn" data-format="mp3">MP3</button>
+              <button type="button" class="seg-btn" data-format="wav">WAV</button>
+            </div>
+          </div>
+
+          <div class="control-group" id="presetGroup">
+            <label class="control-label">Preset</label>
+            <div class="quality-pills">
+              <button type="button" class="pill-opt active" data-preset="balanced">Balanced</button>
+              <button type="button" class="pill-opt" data-preset="discord">Discord (&lt;25MB)</button>
+              <button type="button" class="pill-opt" data-preset="whatsapp">WhatsApp (&lt;16MB)</button>
+              <button type="button" id="muteToggle" class="pill-opt">Mute</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trim-panel">
+          <div class="time-field">
+            <label for="startTimeInput">Start</label>
+            <input id="startTimeInput" type="text" placeholder="0:00" autocomplete="off" />
+          </div>
+          <span class="time-sep">→</span>
+          <div class="time-field">
+            <label for="endTimeInput">End</label>
+            <input id="endTimeInput" type="text" placeholder="0:30" autocomplete="off" />
+          </div>
+          <div class="speed-field">
+            <label for="speedSelect">Speed</label>
+            <select id="speedSelect">
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1.0x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2.0x</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="progressSection" class="progress-section hidden">
+          <div class="progress-meta">
+            <span id="progressStatus">Loading FFmpeg engine...</span>
+            <span id="progressPercent">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="progressFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <button type="button" id="convertBtn" class="convert-btn">
+          Convert &amp; Save MP4
+        </button>
+      </div>
+
+      <!-- Desktop App Promo / Monetization Section -->
+      <section id="desktop-app" class="promo-card">
+        <div>
+          <h3>Need YouTube, TikTok, X &amp; Instagram downloads?</h3>
+          <p>Download <strong>LinkDrop Desktop</strong> for Windows — supports 1,000+ platforms, batch queues, subtitles, and runs locally with zero limits.</p>
+        </div>
+        <div class="promo-actions">
+          <a href="https://github.com/klaxii/linkdrop/releases/latest" target="_blank" rel="noopener" id="downloadDesktopLink" class="primary-btn">Get Desktop App</a>
+          <a href="https://github.com/klaxii/linkdrop" target="_blank" rel="noopener" id="supportLink" class="ghost-btn">GitHub Repo</a>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <span>Powered by WebAssembly FFmpeg · Files never leave your device</span>
+    </footer>
+  </main>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>
