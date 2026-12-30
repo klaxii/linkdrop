@@ -427,11 +427,11 @@ app.get(['/api/file/:jobId', '/api/file/:jobId/:filename'], (req, res) => {
   res.sendFile(job.filePath);
 });
 
-function startServer(port = PORT) {
+function startServer(port = PORT, host = '127.0.0.1') {
   return new Promise((resolve) => {
-    const server = app.listen(port, '127.0.0.1', () => {
+    const server = app.listen(port, host, () => {
       const actualPort = server.address().port;
-      console.log(`\n  LinkDrop running at http://localhost:${actualPort}\n`);
+      console.log(`\n  LinkDrop running at http://${host}:${actualPort}\n`);
       ensureYtDlp().catch((err) => {
         console.error('[LinkDrop] Failed to initialize yt-dlp:', err.message);
       });
@@ -441,7 +441,7 @@ function startServer(port = PORT) {
 }
 
 if (require.main === module) {
-  startServer(PORT);
+  startServer(PORT, process.env.HOST || '0.0.0.0');
 }
 
 module.exports = { app, startServer };
